@@ -1,0 +1,362 @@
+---
+import { company, forms, equipment } from "../config";
+---
+
+<section
+  id="drivers"
+  class="relative isolate py-24 sm:py-32 bg-white overflow-hidden"
+  aria-labelledby="drivers-heading"
+>
+  <!-- Background — bold navy panel that anchors this section visually -->
+  <div class="absolute inset-x-0 top-12 bottom-12 -z-10 rounded-none sm:mx-6 sm:rounded-3xl bg-[var(--color-navy-900)]" aria-hidden="true"></div>
+  <!-- Subtle road-stripe pattern over the navy -->
+  <div
+    class="absolute inset-x-0 top-12 bottom-12 -z-10 sm:mx-6 sm:rounded-3xl overflow-hidden opacity-[0.07] pointer-events-none"
+    aria-hidden="true"
+  >
+    <svg width="100%" height="100%">
+      <defs>
+        <pattern id="dr-grid" x="0" y="0" width="44" height="44" patternUnits="userSpaceOnUse">
+          <path d="M 44 0 L 0 0 0 44" fill="none" stroke="white" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#dr-grid)" />
+    </svg>
+  </div>
+  <!-- Soft blue glow top-left of the panel -->
+  <div
+    class="absolute -z-10 top-12 left-0 sm:left-6 w-[40%] h-[60%] opacity-50 pointer-events-none"
+    style="background: radial-gradient(ellipse at top left, rgba(33,150,243,0.35), transparent 65%);"
+    aria-hidden="true"
+  ></div>
+
+  <div class="mx-auto max-w-7xl px-5 sm:px-12 lg:px-16 py-10 sm:py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+      <!-- LEFT: pitch (on the navy) -->
+      <div class="reveal lg:col-span-5 text-white">
+        <span class="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur border border-white/20 px-3.5 py-1 text-[11px] font-semibold tracking-wider uppercase text-white">
+          <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-brand-400)]"></span>
+          For drivers
+        </span>
+        <h2 id="drivers-heading" class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.02] text-balance">
+          Bring your truck.<br/>
+          <span class="text-[var(--color-brand-300)]">We'll keep it loaded.</span>
+        </h2>
+        <p class="mt-5 text-lg text-white/80 leading-relaxed max-w-xl">
+          Tired of sitting empty? Tired of brokers ducking calls on a Friday afternoon?
+          We dispatch owner-operators, lease-purchase drivers, and small fleets across
+          all 48. Apply below and we'll be on the phone today.
+        </p>
+
+        <!-- Driver-side benefits -->
+        <ul class="mt-10 space-y-4">
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-brand-500)] text-white text-[12px] font-bold">1</span>
+            <div>
+              <div class="font-semibold text-white text-[15px]">Weekly settlements</div>
+              <div class="text-[14px] text-white/70 leading-snug">Clear, on-time pay — money you can actually plan around.</div>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-brand-500)] text-white text-[12px] font-bold">2</span>
+            <div>
+              <div class="font-semibold text-white text-[15px]">No deadhead chasing</div>
+              <div class="text-[14px] text-white/70 leading-snug">We plan reload lanes before you ever finish unloading.</div>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-brand-500)] text-white text-[12px] font-bold">3</span>
+            <div>
+              <div class="font-semibold text-white text-[15px]">Real dispatcher, real phone</div>
+              <div class="text-[14px] text-white/70 leading-snug">No app-only nonsense. You call, a human answers — always.</div>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-brand-500)] text-white text-[12px] font-bold">4</span>
+            <div>
+              <div class="font-semibold text-white text-[15px]">Factoring & paperwork help</div>
+              <div class="text-[14px] text-white/70 leading-snug">Carrier packets, BOLs, rate cons — we handle it.</div>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Call link -->
+        <div class="mt-10 flex items-center gap-3 text-white/80">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span class="text-[14px]">Or call dispatch directly: </span>
+          <a href={`tel:${company.phoneRaw}`} class="font-bold text-white hover:text-[var(--color-brand-300)] transition-colors tabular-nums">
+            {company.phone}
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT: form (on white) -->
+      <div class="reveal lg:col-span-7">
+        <form
+          id="driver-form"
+          action="https://api.web3forms.com/submit"
+          method="POST"
+          class="rounded-2xl bg-white shadow-2xl shadow-black/20 p-6 sm:p-8 lg:p-10"
+        >
+          <input type="hidden" name="access_key" value={forms.web3FormsAccessKey} />
+          <input type="hidden" name="subject" value="New driver application — mysideenterprises.com" />
+          <input type="hidden" name="from_name" value="MSE Website — Driver Application" />
+          <input type="hidden" name="redirect" value="false" />
+          <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <header class="mb-7">
+            <h3 class="text-2xl font-bold">Apply as a Driver</h3>
+            <p class="mt-1.5 text-[14px] text-[var(--color-ink-500)]">
+              Takes about 90 seconds. Fields with <span class="text-[var(--color-brand-600)] font-bold">*</span> are required.
+            </p>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-5">
+
+            <!-- Name -->
+            <div class="sm:col-span-1">
+              <label for="d-name" class="form-label">Full name <span class="req">*</span></label>
+              <input id="d-name" name="name" type="text" required autocomplete="name" class="form-input" placeholder="John Smith" />
+            </div>
+
+            <!-- Phone -->
+            <div class="sm:col-span-1">
+              <label for="d-phone" class="form-label">Phone <span class="req">*</span></label>
+              <input id="d-phone" name="phone" type="tel" required autocomplete="tel" class="form-input" placeholder="(555) 123-4567" />
+            </div>
+
+            <!-- Email -->
+            <div class="sm:col-span-2">
+              <label for="d-email" class="form-label">Email <span class="req">*</span></label>
+              <input id="d-email" name="email" type="email" required autocomplete="email" class="form-input" placeholder="you@example.com" />
+            </div>
+
+            <!-- Divider -->
+            <div class="sm:col-span-2 mt-1">
+              <div class="flex items-center gap-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[var(--color-ink-500)]">Experience</span>
+                <span class="h-px flex-1 bg-[var(--color-ink-200)]"></span>
+              </div>
+            </div>
+
+            <!-- Years experience -->
+            <div class="sm:col-span-1">
+              <label for="d-years" class="form-label">Years of CDL experience</label>
+              <select id="d-years" name="years_experience" class="form-input">
+                <option value="">Select…</option>
+                <option value="< 1 year">Less than 1 year</option>
+                <option value="1-3 years">1–3 years</option>
+                <option value="3-5 years">3–5 years</option>
+                <option value="5-10 years">5–10 years</option>
+                <option value="10+ years">10+ years</option>
+                <option value="Non-CDL (Box truck)">Non-CDL (Box truck)</option>
+              </select>
+            </div>
+
+            <!-- CDL class -->
+            <div class="sm:col-span-1">
+              <label for="d-cdl" class="form-label">CDL class</label>
+              <select id="d-cdl" name="cdl_class" class="form-input">
+                <option value="">Select…</option>
+                <option value="Class A">Class A</option>
+                <option value="Class B">Class B</option>
+                <option value="No CDL">No CDL (Box truck / Hotshot)</option>
+              </select>
+            </div>
+
+            <!-- Endorsements -->
+            <div class="sm:col-span-2">
+              <span class="form-label">Endorsements <span class="text-[var(--color-ink-400)] font-normal">(check all that apply)</span></span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-1">
+                {["Hazmat", "Tanker", "Doubles/Triples", "Passenger"].map((endo) => (
+                  <label class="check-chip">
+                    <input type="checkbox" name="endorsements[]" value={endo} />
+                    <span>{endo}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <!-- Equipment -->
+            <div class="sm:col-span-2">
+              <span class="form-label">Equipment you run / want to be dispatched on <span class="req">*</span></span>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-1">
+                {equipment.map((eq) => (
+                  <label class="check-chip">
+                    <input type="checkbox" name="equipment[]" value={eq.name} />
+                    <span>{eq.name}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <!-- Authority status -->
+            <div class="sm:col-span-2">
+              <label for="d-authority" class="form-label">Authority status <span class="req">*</span></label>
+              <select id="d-authority" name="authority_status" required class="form-input">
+                <option value="">Select…</option>
+                <option value="Own authority (MC)">Own authority (MC)</option>
+                <option value="Lease-on with a carrier">Lease-on with a carrier</option>
+                <option value="Company driver looking to switch">Company driver looking to switch</option>
+                <option value="New to industry">New to industry</option>
+              </select>
+            </div>
+
+            <!-- Current location -->
+            <div class="sm:col-span-1">
+              <label for="d-location" class="form-label">Current city / state <span class="req">*</span></label>
+              <input id="d-location" name="location" type="text" required class="form-input" placeholder="Miami, FL" />
+            </div>
+
+            <!-- Preferred lanes -->
+            <div class="sm:col-span-1">
+              <label for="d-lanes" class="form-label">Preferred lanes / regions</label>
+              <input id="d-lanes" name="preferred_lanes" type="text" class="form-input" placeholder="e.g., Southeast, FL→TX, OTR" />
+            </div>
+
+            <!-- Notes -->
+            <div class="sm:col-span-2">
+              <label for="d-notes" class="form-label">Tell us a bit about yourself</label>
+              <textarea id="d-notes" name="notes" rows="3" class="form-input resize-none" placeholder="Recent runs, why you're looking, anything else we should know."></textarea>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="mt-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-[12px] text-[var(--color-ink-500)] order-2 sm:order-1">
+              We'll call you back. No spam, ever.
+            </p>
+            <button
+              type="submit"
+              class="btn-lift order-1 sm:order-2 w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--color-brand-600)] px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-blue-600/20 hover:bg-[var(--color-brand-700)] hover:shadow-blue-600/30 disabled:opacity-60 disabled:cursor-wait"
+            >
+              <span class="submit-label">Submit application</span>
+              <span class="submit-sending hidden">Sending…</span>
+              <svg class="submit-arrow h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+
+          <div id="driver-result" class="mt-5 hidden" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  /* Check-chip — large tap target, brand-aware */
+  .check-chip {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 12px;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-ink-200);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 150ms var(--ease-out-snap);
+    user-select: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-ink-800);
+  }
+  .check-chip:hover { border-color: var(--color-brand-400); }
+  .check-chip input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--color-ink-400);
+    border-radius: 5px;
+    background: white;
+    cursor: pointer;
+    transition: all 150ms var(--ease-out-snap);
+    flex-shrink: 0;
+    position: relative;
+  }
+  .check-chip input[type="checkbox"]:checked {
+    background: var(--color-brand-600);
+    border-color: var(--color-brand-600);
+  }
+  .check-chip input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    left: 4.5px;
+    top: 1px;
+    width: 4px;
+    height: 9px;
+    border: solid white;
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+  }
+  .check-chip:has(input:checked) {
+    border-color: var(--color-brand-600);
+    background: var(--color-brand-50);
+    color: var(--color-brand-800);
+  }
+</style>
+
+<script>
+  function bindDriverForm() {
+    const form   = document.getElementById("driver-form") as HTMLFormElement | null;
+    const result = document.getElementById("driver-result");
+    if (!form || !result) return;
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const labelEl  = submit?.querySelector<HTMLElement>(".submit-label");
+      const sendEl   = submit?.querySelector<HTMLElement>(".submit-sending");
+      const arrowEl  = submit?.querySelector<HTMLElement>(".submit-arrow");
+
+      // Require at least one equipment type
+      const equip = data.getAll("equipment[]");
+      if (equip.length === 0) {
+        result.className = "mt-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[14px] text-amber-900";
+        result.textContent = "Pick at least one equipment type so we know what loads to send your way.";
+        return;
+      }
+
+      const key = data.get("access_key");
+      if (!key) {
+        result.className = "mt-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[14px] text-amber-900";
+        result.textContent = "Form not configured yet — add your Web3Forms access key in src/config.ts. (See README.)";
+        return;
+      }
+
+      if (submit) submit.disabled = true;
+      labelEl?.classList.add("hidden");
+      sendEl?.classList.remove("hidden");
+      arrowEl?.classList.add("hidden");
+
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data });
+        const json = await res.json();
+        if (res.ok && json.success) {
+          result.className = "mt-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-[14px] text-emerald-900";
+          result.textContent = "Application received — a dispatcher will call you back shortly. Welcome aboard.";
+          form.reset();
+        } else {
+          throw new Error(json.message || "Submission failed.");
+        }
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : "Something went wrong.";
+        result.className = "mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[14px] text-red-900";
+        result.textContent = `${msg} Please call us at (305) 339-5467.`;
+      } finally {
+        if (submit) submit.disabled = false;
+        labelEl?.classList.remove("hidden");
+        sendEl?.classList.add("hidden");
+        arrowEl?.classList.remove("hidden");
+      }
+    });
+  }
+
+  bindDriverForm();
+</script>

@@ -1,0 +1,332 @@
+---
+import { company, forms, equipment } from "../config";
+---
+
+<section
+  id="quote"
+  class="relative isolate py-24 sm:py-32 bg-[var(--color-surface-muted)] overflow-hidden"
+  aria-labelledby="quote-heading"
+>
+  <!-- Background mesh -->
+  <div
+    class="absolute inset-0 -z-10 [background:radial-gradient(circle_at_85%_15%,rgba(33,150,243,0.10),transparent_45%),radial-gradient(circle_at_10%_85%,rgba(13,71,161,0.08),transparent_50%)]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-16 items-start">
+
+      <!-- LEFT: pitch -->
+      <div class="reveal lg:col-span-2 lg:sticky lg:top-28">
+        <span class="inline-flex items-center gap-2 rounded-full bg-[var(--color-brand-50)] border border-[var(--color-brand-100)] px-3.5 py-1 text-[11px] font-semibold text-[var(--color-brand-700)] tracking-wider uppercase">
+          <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-brand-500)]"></span>
+          For shippers
+        </span>
+        <h2 id="quote-heading" class="mt-5 text-4xl sm:text-5xl font-bold leading-[1.05] text-balance">
+          Need freight moved?<br/>
+          <span class="text-[var(--color-brand-700)]">Tell us the lane.</span>
+        </h2>
+        <p class="mt-5 text-lg text-[var(--color-ink-700)] leading-relaxed">
+          We move dry, refrigerated, flatbed, and expedited freight across the 48.
+          Fill in the basics and we'll come back with capacity and a rate — typically
+          within the hour during business days.
+        </p>
+
+        <!-- Value chips -->
+        <ul class="mt-8 space-y-3">
+          <li class="flex items-start gap-3 text-[15px] text-[var(--color-ink-800)]">
+            <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--color-brand-600)] text-white">
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+            </span>
+            Vetted carriers — every truck insured & MC-verified
+          </li>
+          <li class="flex items-start gap-3 text-[15px] text-[var(--color-ink-800)]">
+            <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--color-brand-600)] text-white">
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+            </span>
+            Real humans, 24/7 — no offshore call centers
+          </li>
+          <li class="flex items-start gap-3 text-[15px] text-[var(--color-ink-800)]">
+            <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--color-brand-600)] text-white">
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+            </span>
+            Tracking updates from pickup to delivery
+          </li>
+          <li class="flex items-start gap-3 text-[15px] text-[var(--color-ink-800)]">
+            <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--color-brand-600)] text-white">
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+            </span>
+            Quotes back within the hour, weekdays
+          </li>
+        </ul>
+
+        <!-- Phone shortcut -->
+        <div class="mt-10 rounded-xl bg-white border border-[var(--color-ink-200)] p-5">
+          <p class="text-[12px] font-semibold tracking-wider uppercase text-[var(--color-ink-500)]">
+            Or skip the form
+          </p>
+          <a
+            href={`tel:${company.phoneRaw}`}
+            class="mt-2 flex items-center gap-2 text-2xl font-bold text-[var(--color-ink-900)] hover:text-[var(--color-brand-700)] transition-colors tabular-nums"
+          >
+            <svg class="h-5 w-5 text-[var(--color-brand-600)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            {company.phone}
+          </a>
+          <p class="mt-1.5 text-[13px] text-[var(--color-ink-500)]">Dispatch is on 24/7.</p>
+        </div>
+      </div>
+
+      <!-- RIGHT: form -->
+      <div class="reveal lg:col-span-3">
+        <form
+          id="quote-form"
+          action="https://api.web3forms.com/submit"
+          method="POST"
+          class="rounded-2xl bg-white border border-[var(--color-ink-200)] shadow-xl shadow-blue-900/5 p-6 sm:p-8 lg:p-10"
+        >
+          <input type="hidden" name="access_key" value={forms.web3FormsAccessKey} />
+          <input type="hidden" name="subject" value="New freight quote request — mysideenterprises.com" />
+          <input type="hidden" name="from_name" value="MSE Website — Quote Form" />
+          <input type="hidden" name="redirect" value="false" />
+          <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <header class="mb-7">
+            <h3 class="text-2xl font-bold">Request a Freight Quote</h3>
+            <p class="mt-1.5 text-[14px] text-[var(--color-ink-500)]">
+              All fields with <span class="text-[var(--color-brand-600)] font-bold">*</span> are required.
+            </p>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-5">
+            <!-- Name -->
+            <div class="sm:col-span-1">
+              <label for="q-name" class="form-label">Full name <span class="req">*</span></label>
+              <input id="q-name" name="name" type="text" required autocomplete="name" class="form-input" placeholder="Jane Doe" />
+            </div>
+
+            <!-- Company -->
+            <div class="sm:col-span-1">
+              <label for="q-company" class="form-label">Company</label>
+              <input id="q-company" name="company" type="text" autocomplete="organization" class="form-input" placeholder="Acme Logistics" />
+            </div>
+
+            <!-- Email -->
+            <div class="sm:col-span-1">
+              <label for="q-email" class="form-label">Email <span class="req">*</span></label>
+              <input id="q-email" name="email" type="email" required autocomplete="email" class="form-input" placeholder="you@company.com" />
+            </div>
+
+            <!-- Phone -->
+            <div class="sm:col-span-1">
+              <label for="q-phone" class="form-label">Phone <span class="req">*</span></label>
+              <input id="q-phone" name="phone" type="tel" required autocomplete="tel" class="form-input" placeholder="(555) 123-4567" />
+            </div>
+
+            <!-- Divider -->
+            <div class="sm:col-span-2 mt-1">
+              <div class="flex items-center gap-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[var(--color-ink-500)]">Shipment details</span>
+                <span class="h-px flex-1 bg-[var(--color-ink-200)]"></span>
+              </div>
+            </div>
+
+            <!-- Pickup -->
+            <div class="sm:col-span-1">
+              <label for="q-origin" class="form-label">Pickup location <span class="req">*</span></label>
+              <input id="q-origin" name="origin" type="text" required class="form-input" placeholder="City, State or ZIP" />
+            </div>
+
+            <!-- Delivery -->
+            <div class="sm:col-span-1">
+              <label for="q-dest" class="form-label">Delivery location <span class="req">*</span></label>
+              <input id="q-dest" name="destination" type="text" required class="form-input" placeholder="City, State or ZIP" />
+            </div>
+
+            <!-- Pickup date -->
+            <div class="sm:col-span-1">
+              <label for="q-date" class="form-label">Pickup date <span class="req">*</span></label>
+              <input 
+                id="q-date" 
+                name="pickup_date" 
+                type="text" 
+                required 
+                class="form-input" 
+                placeholder="Select Date.." 
+              />
+            </div>
+
+            <!-- Equipment -->
+            <div class="sm:col-span-1">
+              <label for="q-equipment" class="form-label">Equipment type <span class="req">*</span></label>
+              <select id="q-equipment" name="equipment" required class="form-input">
+                <option value="">Select equipment…</option>
+                {equipment.map((eq) => (
+                  <option value={eq.name}>{eq.name}</option>
+                ))}
+                <option value="Other / Not sure">Other / Not sure</option>
+              </select>
+            </div>
+
+            <!-- Weight -->
+            <div class="sm:col-span-1">
+              <label for="q-weight" class="form-label">Approximate weight (lbs)</label>
+              <input id="q-weight" name="weight" type="number" min="0" class="form-input" placeholder="e.g., 38000" />
+            </div>
+
+            <!-- Commodity -->
+            <div class="sm:col-span-1">
+              <label for="q-commodity" class="form-label">Commodity / cargo type</label>
+              <input id="q-commodity" name="commodity" type="text" class="form-input" placeholder="e.g., palletized food, machinery" />
+            </div>
+
+            <!-- Message -->
+            <div class="sm:col-span-2">
+              <label for="q-message" class="form-label">Additional notes</label>
+              <textarea id="q-message" name="message" rows="4" class="form-input resize-none" placeholder="Special requirements, recurring lane, appointment hours, etc."></textarea>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="mt-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-[12px] text-[var(--color-ink-500)] order-2 sm:order-1">
+              We'll never share your info. Reply within the hour, weekdays.
+            </p>
+            <button
+              type="submit"
+              class="btn-lift order-1 sm:order-2 w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--color-brand-600)] px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-blue-600/20 hover:bg-[var(--color-brand-700)] hover:shadow-blue-600/30 disabled:opacity-60 disabled:cursor-wait"
+            >
+              <span class="submit-label">Send quote request</span>
+              <span class="submit-sending hidden">Sending…</span>
+              <svg class="submit-arrow h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+
+          <div id="quote-result" class="mt-5 hidden" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-ink-800);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .form-label .req { color: var(--color-brand-600); font-weight: 700; }
+
+  .form-input {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 15px;
+    color: var(--color-ink-900);
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-ink-200);
+    border-radius: 10px;
+    transition: border-color 150ms var(--ease-out-snap), box-shadow 150ms var(--ease-out-snap), background-color 150ms;
+    appearance: none;
+    font-family: inherit;
+  }
+  .form-input::placeholder { color: var(--color-ink-400); }
+  .form-input:hover { border-color: var(--color-ink-400); }
+  .form-input:focus {
+    outline: none;
+    border-color: var(--color-brand-500);
+    box-shadow: 0 0 0 4px rgba(33, 150, 243, 0.12);
+    background: white;
+  }
+  select.form-input {
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<script>
+  import flatpickr from "flatpickr";
+
+  // 1. Initialize Date Picker
+  function initDatePicker() {
+    const dateInput = document.getElementById("q-date");
+    if (dateInput) {
+      flatpickr(dateInput, {
+        dateFormat: "m/d/Y",
+        minDate: "today",
+        allowInput: true,
+      });
+    }
+  }
+
+  // 2. Form Logic
+  function bindForm(formId: string, resultId: string, successMsg: string) {
+    const form   = document.getElementById(formId) as HTMLFormElement | null;
+    const result = document.getElementById(resultId);
+    if (!form || !result) return;
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const labelEl  = submit?.querySelector<HTMLElement>(".submit-label");
+      const sendEl   = submit?.querySelector<HTMLElement>(".submit-sending");
+      const arrowEl  = submit?.querySelector<HTMLElement>(".submit-arrow");
+
+      const key = data.get("access_key");
+      if (!key) {
+        result.className = "mt-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[14px] text-amber-900";
+        result.textContent = "Form not configured yet — add your Web3Forms access key in src/config.ts.";
+        result.classList.remove("hidden");
+        return;
+      }
+
+      if (submit) submit.disabled = true;
+      labelEl?.classList.add("hidden");
+      sendEl?.classList.remove("hidden");
+      arrowEl?.classList.add("hidden");
+
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data });
+        const json = await res.json();
+        if (res.ok && json.success) {
+          result.className = "mt-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-[14px] text-emerald-900";
+          result.textContent = successMsg;
+          result.classList.remove("hidden");
+          form.reset();
+        } else {
+          throw new Error(json.message || "Submission failed.");
+        }
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : "Something went wrong.";
+        result.className = "mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[14px] text-red-900";
+        result.textContent = `${msg} Please call us at (305) 339-5467.`;
+        result.classList.remove("hidden");
+      } finally {
+        if (submit) submit.disabled = false;
+        labelEl?.classList.remove("hidden");
+        sendEl?.classList.add("hidden");
+        arrowEl?.classList.remove("hidden");
+      }
+    });
+  }
+
+  // Running initialization
+  initDatePicker();
+  bindForm("quote-form", "quote-result", "Got it — we'll be in touch within the hour, weekdays. Thanks!");
+
+  // Support for Astro View Transitions
+  document.addEventListener('astro:after-swap', () => {
+    initDatePicker();
+    bindForm("quote-form", "quote-result", "Got it — we'll be in touch within the hour, weekdays. Thanks!");
+  });
+</script>

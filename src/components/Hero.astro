@@ -1,0 +1,134 @@
+---
+import { Image } from "astro:assets";
+import reeferBg from "../assets/reefer.jpg";
+import { company } from "../config";
+---
+
+<section
+  id="top"
+  class="relative isolate overflow-hidden"
+  aria-label="Hero"
+>
+  <!-- Background image — reefer/Freightliner, overlaid for readability -->
+  <div class="absolute inset-0 -z-10">
+    <Image
+      src={reeferBg}
+      alt=""
+      class="h-full w-full object-cover object-center"
+      loading="eager"
+      widths={[800, 1280, 1920, 2560]}
+      sizes="100vw"
+      quality={82}
+    />
+    <!-- Layered overlays:
+         1. White wash for legibility (the user wants a bright UI, not a dark hero)
+         2. Bottom gradient to soft transition into next section
+         3. Subtle radial highlight from top-left for depth -->
+    <div class="absolute inset-0 bg-white/82"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-white/40 via-transparent to-[var(--color-surface-muted)]"></div>
+    <div class="absolute inset-0 [background:radial-gradient(circle_at_15%_10%,rgba(33,150,243,0.10),transparent_55%)]"></div>
+  </div>
+
+  <!-- Decorative grid pattern — adds texture without being noisy -->
+  <div
+    class="absolute inset-0 -z-10 opacity-[0.18] pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+    aria-hidden="true"
+  >
+    <svg width="100%" height="100%">
+      <defs>
+        <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+          <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgb(33 150 243)" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#grid)" />
+    </svg>
+  </div>
+
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 pt-20 pb-24 sm:pt-28 sm:pb-32 lg:pt-32 lg:pb-40">
+
+    <!-- Top eyebrow badge -->
+    <div class="anim-fade-up anim-delay-1 flex justify-center">
+      <span class="inline-flex items-center gap-2 rounded-full bg-white/90 border border-[var(--color-brand-200)] px-4 py-1.5 text-xs font-semibold text-[var(--color-brand-700)] shadow-sm backdrop-blur tracking-wide">
+        <span class="relative flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75 animate-ping"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-green-500"></span>
+        </span>
+        24/7 DISPATCH — TAKING NEW DRIVERS
+      </span>
+    </div>
+
+    <!-- Main heading -->
+    <h1 class="anim-fade-up anim-delay-2 mt-7 text-center mx-auto max-w-4xl text-balance text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.02]">
+      <span class="text-[var(--color-ink-900)]">Your Freight. Our Promise. </span>
+      <span class="relative inline-block text-[var(--color-brand-700)]">
+        Always
+        <!-- Hand-drawn underline accent -->
+        <svg
+          class="absolute -bottom-3 left-0 w-full h-[10px]"
+          viewBox="0 0 300 10"
+          fill="none"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M2 7 Q 75 2, 150 5 T 298 4"
+            stroke="rgb(33 150 243)"
+            stroke-width="3"
+            stroke-linecap="round"
+            fill="none"
+          />
+        </svg>
+      </span>
+      <span class="text-[var(--color-ink-900)]">Delivered.</span>
+    </h1>
+
+    <!-- Subhead / tagline -->
+    <p class="anim-fade-up anim-delay-3 mt-8 text-center mx-auto max-w-2xl text-lg sm:text-xl text-[var(--color-ink-700)] leading-relaxed">
+      Freight dispatch and load booking for owner-operators and carriers running
+      <span class="font-semibold text-[var(--color-ink-900)]">Box Truck, Dry Van, Reefer, Flatbed,</span> and
+      <span class="font-semibold text-[var(--color-ink-900)]">Hotshot</span>. Based in Miami. Working coast to coast.
+    </p>
+
+    <!-- CTAs -->
+    <div class="anim-fade-up anim-delay-4 mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+      <a
+        href="#quote"
+        class="btn-lift inline-flex items-center justify-center gap-2 w-full sm:w-auto rounded-xl bg-[var(--color-brand-600)] px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-blue-600/20 hover:bg-[var(--color-brand-700)] hover:shadow-blue-600/30"
+      >
+        Request a Freight Quote
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+        </svg>
+      </a>
+      <a
+        href="#drivers"
+        class="btn-lift inline-flex items-center justify-center gap-2 w-full sm:w-auto rounded-xl bg-white border-2 border-[var(--color-ink-200)] px-7 py-3.5 text-base font-semibold text-[var(--color-ink-900)] hover:border-[var(--color-brand-500)] hover:text-[var(--color-brand-700)]"
+      >
+        Apply as a Driver
+      </a>
+    </div>
+
+    <!-- Trust strip -->
+    <div class="anim-fade-up anim-delay-4 mt-16 grid grid-cols-2 sm:grid-cols-4 gap-px max-w-3xl mx-auto rounded-2xl bg-[var(--color-ink-200)] overflow-hidden ring-1 ring-[var(--color-ink-200)]">
+      <div class="bg-white/95 backdrop-blur-sm px-4 py-5 text-center">
+        <div class="font-display text-2xl sm:text-3xl font-bold text-[var(--color-brand-700)] leading-none">24/7</div>
+        <div class="mt-1.5 text-[11px] sm:text-xs font-medium text-[var(--color-ink-500)] uppercase tracking-wider">Dispatch Support</div>
+      </div>
+      <div class="bg-white/95 backdrop-blur-sm px-4 py-5 text-center">
+        <div class="font-display text-2xl sm:text-3xl font-bold text-[var(--color-brand-700)] leading-none">5</div>
+        <div class="mt-1.5 text-[11px] sm:text-xs font-medium text-[var(--color-ink-500)] uppercase tracking-wider">Equipment Types</div>
+      </div>
+      <div class="bg-white/95 backdrop-blur-sm px-4 py-5 text-center">
+        <div class="font-display text-2xl sm:text-3xl font-bold text-[var(--color-brand-700)] leading-none">48</div>
+        <div class="mt-1.5 text-[11px] sm:text-xs font-medium text-[var(--color-ink-500)] uppercase tracking-wider">States Covered</div>
+      </div>
+      <div class="bg-white/95 backdrop-blur-sm px-4 py-5 text-center">
+        <div class="font-display text-2xl sm:text-3xl font-bold text-[var(--color-brand-700)] leading-none tabular-nums">DOT</div>
+        <div class="mt-1.5 text-[11px] sm:text-xs font-medium text-[var(--color-ink-500)] uppercase tracking-wider tabular-nums">#{company.dot}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom edge fade into next section -->
+  <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[var(--color-surface-muted)] pointer-events-none"></div>
+</section>

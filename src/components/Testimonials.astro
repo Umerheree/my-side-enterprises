@@ -1,0 +1,66 @@
+---
+/*
+  Testimonials section.
+  Hidden on the live site until features.testimonials is set to true in config.ts.
+  When you have real driver/shipper quotes, add them to the array below and flip the flag.
+*/
+import { features } from "../config";
+
+// Real testimonials go here. The structure below shows where each piece lives.
+// Until you have real ones, the section renders nothing (features.testimonials = false).
+const testimonials = [
+  // Example shape — replace with real quotes:
+  // {
+  //   quote: "They kept my reefer loaded for six straight weeks. Best dispatch I've used.",
+  //   name:  "John Doe",
+  //   role:  "Owner-Operator, J&D Trucking",
+  //   equipment: "Reefer",
+  //   initial: "JD",
+  // },
+];
+---
+
+{features.testimonials && testimonials.length > 0 && (
+  <section
+    id="testimonials"
+    class="relative py-24 sm:py-32 bg-[var(--color-surface-muted)]"
+    aria-labelledby="testimonials-heading"
+  >
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <div class="reveal max-w-3xl mx-auto text-center">
+        <span class="inline-flex items-center gap-2 rounded-full bg-[var(--color-brand-50)] border border-[var(--color-brand-100)] px-3.5 py-1 text-[11px] font-semibold text-[var(--color-brand-700)] tracking-wider uppercase">
+          <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-brand-500)]"></span>
+          What drivers say
+        </span>
+        <h2 id="testimonials-heading" class="mt-5 text-4xl sm:text-5xl font-bold leading-[1.05] text-balance">
+          From the cab. In their words.
+        </h2>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {testimonials.map((t, idx) => (
+          <figure
+            class="reveal card-lift bg-white rounded-2xl border border-[var(--color-ink-200)] p-7 shadow-sm hover:shadow-md flex flex-col"
+            style={`transition-delay: ${idx * 60}ms`}
+          >
+            <svg class="h-7 w-7 text-[var(--color-brand-300)] mb-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M9.5 4C5.5 4 3 7 3 11.5V20h7v-8H6c0-3 1.5-5 3.5-5V4Zm11 0c-4 0-6.5 3-6.5 7.5V20h7v-8h-4c0-3 1.5-5 3.5-5V4Z"/>
+            </svg>
+            <blockquote class="text-[15px] text-[var(--color-ink-800)] leading-relaxed flex-1">
+              "{t.quote}"
+            </blockquote>
+            <figcaption class="mt-6 pt-5 border-t border-[var(--color-ink-200)] flex items-center gap-3">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-brand-100)] text-[var(--color-brand-700)] font-bold text-sm">
+                {t.initial}
+              </span>
+              <div>
+                <div class="font-semibold text-[14px] text-[var(--color-ink-900)]">{t.name}</div>
+                <div class="text-[12px] text-[var(--color-ink-500)]">{t.role}{t.equipment ? ` · ${t.equipment}` : ""}</div>
+              </div>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

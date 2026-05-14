@@ -1,0 +1,129 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+import { company, nav } from "../config";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="relative bg-[var(--color-navy-900)] text-white/85 overflow-hidden">
+  <!-- Top accent bar -->
+  <div class="h-1 w-full bg-gradient-to-r from-[var(--color-brand-500)] via-[var(--color-brand-400)] to-[var(--color-brand-600)]"></div>
+
+  <!-- Subtle grid pattern -->
+  <div class="absolute inset-0 opacity-[0.04] pointer-events-none" aria-hidden="true">
+    <svg width="100%" height="100%">
+      <defs>
+        <pattern id="footer-grid" x="0" y="0" width="48" height="48" patternUnits="userSpaceOnUse">
+          <path d="M 48 0 L 0 0 0 48" fill="none" stroke="white" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#footer-grid)" />
+    </svg>
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 py-16 sm:py-20">
+
+    <!-- Top: brand + tagline + columns -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+
+      <!-- Brand column -->
+      <div class="lg:col-span-5">
+        <a href="#top" class="inline-flex items-center gap-3 group">
+          <span class="inline-flex items-center justify-center rounded-lg bg-black/40 p-1.5 ring-1 ring-white/10 group-hover:ring-white/30 transition">
+            <Image
+              src={logo}
+              alt={`${company.legalName} logo`}
+              width={120}
+              height={80}
+              class="h-10 w-auto object-contain"
+            />
+          </span>
+          <span class="flex flex-col leading-none">
+            <span class="font-display text-[15px] font-bold tracking-tight text-white">
+              {company.shortName}
+            </span>
+            <span class="text-[11px] font-medium tracking-wider text-white/50 uppercase mt-0.5 tabular-nums">
+              DOT {company.dot}  ·  MC {company.mc}
+            </span>
+          </span>
+        </a>
+
+        <p class="mt-6 text-[17px] font-display font-medium leading-snug text-white max-w-md">
+          {company.tagline}
+        </p>
+        <p class="mt-3 text-[14px] text-white/65 leading-relaxed max-w-md">
+          Freight dispatch and load booking for owner-operators and carriers running
+          dry van, reefer, flatbed, box truck, and hotshot. Based in Miami. Working coast to coast.
+        </p>
+      </div>
+
+      <!-- Sitemap -->
+      <div class="lg:col-span-3">
+        <h4 class="text-[11px] font-bold uppercase tracking-wider text-white/50">Site</h4>
+        <ul class="mt-4 space-y-2.5">
+          {nav.map((item) => (
+            <li>
+              <a href={item.href} class="text-[14px] text-white/80 hover:text-white transition-colors">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="lg:col-span-4">
+        <h4 class="text-[11px] font-bold uppercase tracking-wider text-white/50">Dispatch</h4>
+        <ul class="mt-4 space-y-3 text-[14px]">
+          <li class="flex items-start gap-2.5">
+            <svg class="h-4 w-4 mt-1 text-[var(--color-brand-300)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <a href={`tel:${company.phoneRaw}`} class="text-white font-semibold hover:text-[var(--color-brand-300)] transition-colors tabular-nums">
+              {company.phone}
+            </a>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="h-4 w-4 mt-1 text-[var(--color-brand-300)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="16" x="2" y="4" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <a href={`mailto:${company.email}`} class="text-white/80 hover:text-white transition-colors break-all">
+              {company.email}
+            </a>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="h-4 w-4 mt-1 text-[var(--color-brand-300)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 7-8 13-8 13s-8-6-8-13a8 8 0 0 1 16 0Z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <address class="not-italic text-white/80 leading-snug">
+              {company.address.street}<br/>
+              {company.address.city}, {company.address.state} {company.address.zip}
+            </address>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="h-4 w-4 mt-1 text-[var(--color-brand-300)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+            <span class="text-white/80">{company.hours}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="mt-14 pt-7 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px]">
+      <p class="text-white/55 text-center sm:text-left">
+        © {year} {company.legalName}. All rights reserved.
+        <span class="hidden sm:inline mx-2">·</span><br class="sm:hidden"/>
+        <span class="tabular-nums">US DOT# {company.dot}  ·  MC# {company.mc}</span>
+      </p>
+      <p class="text-white/45 tracking-wider uppercase font-semibold">
+        Miami, FL  ·  All 48 States
+      </p>
+    </div>
+  </div>
+</footer>
